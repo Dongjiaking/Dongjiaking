@@ -1,0 +1,29 @@
+@echo off
+chcp 65001 >nul 2>&1  :: 解决中文乱码
+setlocal enabledelayedexpansion
+
+:: ===================== 配置区 =====================
+set "EXE_PATH=D:\Program Files\Notepad++\notepad++.exe"  :: 替换为你要多开的程序路径
+set "OPEN_COUNT=5"                                       :: 要多开的数量
+:: ==================================================
+
+echo 开始多开程序：%EXE_PATH%
+echo 多开数量：%OPEN_COUNT%
+echo ---------------------------
+
+if not exist "%EXE_PATH%" (
+    echo 错误：程序路径不存在！
+    pause
+    exit /b 1
+)
+
+for /l %%i in (1,1,%OPEN_COUNT%) do (
+    echo 正在打开第 %%i 个实例...
+    start "" "%EXE_PATH%"
+    :: 可选：添加延迟，避免瞬间打开过多程序导致系统卡顿
+    :: timeout /t 1 /nobreak >nul
+)
+
+echo ---------------------------
+echo 多开完成！共打开 %OPEN_COUNT% 个实例
+pause
